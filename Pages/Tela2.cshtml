@@ -1,0 +1,39 @@
+@page
+@model ProjetoAV1.Pages.Tela2Model
+@{
+    ViewData["Title"] = "Formulário 2";
+}
+
+<h2>Cadastro - Etapa 2 de 2</h2>
+<p>Complete seu cadastro para salvar no arquivo LOG:</p>
+
+@if (!string.IsNullOrEmpty(Model.MensagemSucesso))
+{
+    <div class="alert-success">
+        @Model.MensagemSucesso
+    </div>
+}
+
+<form method="post">
+    <!-- Campos ocultos para manter os dados do Formulário 1 -->
+    <input type="hidden" asp-for="Nome" />
+    <input type="hidden" asp-for="Email" />
+
+    <div class="form-group">
+        <label asp-for="Telefone">Telefone:</label>
+        <input type="text" asp-for="Telefone" required placeholder="(11) 99999-9999" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Cidade">Cidade:</label>
+        <input type="text" asp-for="Cidade" required placeholder="Digite sua cidade" />
+    </div>
+
+    <!-- Botão VOLTAR devolvendo os dados para manter preenchidos no Formulário 1 -->
+    <a asp-page="Index" asp-route-nome="@Model.Nome" asp-route-email="@Model.Email" class="btn btn-secondary">
+        Voltar
+    </a>
+
+    <!-- Botão SALVAR que grava ao final do arquivo LOG -->
+    <button type="submit" class="btn btn-success">SALVAR</button>
+</form>
